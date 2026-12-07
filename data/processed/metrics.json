@@ -1,0 +1,11 @@
+{
+  "total_images": 853,
+  "total_faces": 3837,
+  "class_counts": {
+    "without_mask": 651,
+    "with_mask": 3064,
+    "mask_weared_incorrect": 122
+  },
+  "accuracy": 0.9271,
+  "macro_f1": 0.6569
+}

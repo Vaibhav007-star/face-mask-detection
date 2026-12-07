@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Face Mask Detection — Crowd Vision Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/mask.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">MSK</div>
+        <div>
+          <h1>Face Mask Detection</h1>
+          <p>Multi-Face Pascal VOC Bounding Boxes + OpenCV Haar &amp; HistGradientBoosting · 3D Face-Crop Space</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <label class="btn btn-primary" for="uploadInput">Upload Photo</label>
+        <input id="uploadInput" type="file" accept="image/*" hidden>
+        <button id="themeBtn" type="button">Theme</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <article class="kpi-card">
+        <div class="kpi-label">Annotated Crowd Images</div>
+        <div class="kpi-val" id="kpiImgs">—</div>
+        <div class="kpi-sub">andrewmvd/face-mask-detection</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Labeled Face Crops</div>
+        <div class="kpi-val" id="kpiFaces">—</div>
+        <div class="kpi-sub">with_mask, without_mask, incorrect</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Held-Out Accuracy</div>
+        <div class="kpi-val" id="kpiAcc">—</div>
+        <div class="kpi-sub">Lower-face HSV + edge features</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Macro F1 Score</div>
+        <div class="kpi-val" id="kpiF1">—</div>
+        <div class="kpi-sub">3-class face compliance</div>
+      </article>
+    </section>
+
+    <main class="main-grid">
+      <aside class="panel">
+        <div class="panel-head"><h2 class="panel-title">Crowd Images</h2></div>
+        <div class="img-list" id="imgList"></div>
+      </aside>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title" id="imgTitle">Face Bounding-Box Inspector</h2>
+        </div>
+        <div class="stage">
+          <div class="frame">
+            <img id="faceImg" alt="Face mask scene" src="">
+            <svg id="faceSvg"></svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2 class="panel-title">3D Face-Crop Feature Space</h2></div>
+        <div class="three-stage" id="mask3d">
+          <div class="three-hud">
+            <span id="hover3d">Emerald = Mask · Rose = No Mask · Amber = Incorrect</span>
+            <span>Three.js WebGL</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/static/js/mask.js"></script>
+</body>
+</html>
